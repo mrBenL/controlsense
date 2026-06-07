@@ -180,6 +180,12 @@ The Q4_K_M model requires ~5GB VRAM. If you see CUDA OOM errors, close other GPU
 
 ---
 
+## Limitations
+
+- Coverage is limited to the frameworks and control domains represented in the training data; controls outside that scope may be mapped poorly or not at all.
+- The model can produce plausible but incorrect framework citations, and can occasionally assign a confident but fabricated code (a non-existent framework version or an invented subcategory). The output sanitizer rejects fabricated codes structurally, so the affected control is surfaced as "No confident mapping" rather than a false mapping. Confidence scores and citations support human verification, not replace it; review mappings before relying on them.
+- Output is non-deterministic; identical inputs may produce slightly different results.
+
 ## License
 
 Lacunae ControlSense is released under a dual license:
