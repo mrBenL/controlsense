@@ -1,23 +1,27 @@
+# === Lacunae ControlSense ===
 
-# Large / regenerable runtime data (not source)
-# Python
-# Recovery artifacts from the rescue
 # Secrets
-*.bak*
-*.pyc
-*:Zone.Identifier
 .env
+
+# Python
 .venv/
 __pycache__/
-app.py.broken
-app.py.recovered
-assessment.py.bak
-assessment.py.bak2
+*.pyc
+
+# Large / regenerable runtime data (not source)
 data/
 documents/
 gap_registers/
 models/
 
+# Recovery / backup artifacts
+*.bak*
+app.py.broken
+app.py.recovered
+
+# Editor swap files
+*.swp
+
 # Windows mark-of-the-web metadata
-*Zone.Identifier
 *:Zone.Identifier
+*Zone.Identifier
