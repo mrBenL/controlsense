@@ -1,0 +1,85 @@
+# Lacunae ControlSense — Docker Ignore
+# Excludes all development artifacts, training data, credentials,
+# and personal information from the production container image.
+
+# ── Version control ────────────────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+
+# ── Python environment ─────────────────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Training artifacts (never in production image) ────────────────────────────
+training/
+data/training/
+data/raw/
+
+# ── Model weights (downloaded/mounted at runtime) ─────────────────────────────
+models/
+
+# ── User data (mounted as volumes) ────────────────────────────────────────────
+documents/*.pdf
+documents/*.docx
+documents/*.txt
+data/chromadb/
+gap_registers/
+
+# ── Development and setup scripts ─────────────────────────────────────────────
+setup_finetune.sh
+*.sh
+!scripts/entrypoint.sh
+
+# ── IDE and OS artifacts ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Credentials and secrets ────────────────────────────────────────────────────
+.env
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# ── Session and handoff documents ─────────────────────────────────────────────
+*Handoff*.md
+*handoff*.md
+*session*.md
+
+# ── Test files ─────────────────────────────────────────────────────────────────
+test_*.py
+*_test.py
+tests/
+pytest.ini
+.pytest_cache/
+
+# ── Logs ───────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Jupyter ────────────────────────────────────────────────────────────────────
+*.ipynb
+.ipynb_checkpoints/
+
+# ── Docker build cache ──────────────────────────────────────────────────────────
+.dockerignore
+docker-compose*.yml
+Dockerfile*

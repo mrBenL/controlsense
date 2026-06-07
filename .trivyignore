@@ -1,0 +1,5 @@
+# CVE-2026-45829 (ChromaToast): pre-auth RCE in ChromaDB's Python FastAPI server.
+# NOT APPLICABLE: ControlSense uses chromadb.PersistentClient (embedded, on-disk) only.
+# No FastAPI server is started; no Chroma port is bound (compose exposes 7860 and 11434).
+# Compensating controls verified 2026-06-06. Revisit when a patched chromadb ships.
+CVE-2026-45829

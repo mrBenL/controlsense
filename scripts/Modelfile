@@ -1,0 +1,3 @@
+FROM /models/lacunae-controlsense-q8.gguf
+PARAMETER temperature 0
+PARAMETER num_predict 1500
