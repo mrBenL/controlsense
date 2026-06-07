@@ -53,23 +53,47 @@ VALID_NIST_CSF_PREFIXES = {"GV", "ID", "PR", "DE", "RS", "RC"}
 # Minimum confidence threshold — drop speculative low-confidence mappings
 MIN_CONFIDENCE = 0.65
 
-def is_valid_category(category: str) -> bool:
+# Valid NIST CSF 2.0 categories (Function.Category) — 22 total, per NIST CSF 2.0.
+VALID_NIST_CSF_CATEGORIES = {
+    "GV.OC", "GV.RM", "GV.RR", "GV.PO", "GV.OV", "GV.SC",
+    "ID.AM", "ID.RA", "ID.IM",
+    "PR.AA", "PR.AT", "PR.DS", "PR.PS", "PR.IR",
+    "DE.CM", "DE.AE",
+    "RS.MA", "RS.AN", "RS.CO", "RS.MI",
+    "RC.RP", "RC.CO",
+}
+
+def is_valid_category(category: str, framework: str = "") -> bool:
     """
-    Reject categories that are document section numbers (e.g. 4.1.1, 5.2.4)
-    or use invalid NIST CSF function prefixes (e.g. RM.CO-04).
+    Validate a category against the framework it claims to belong to.
+    NIST CSF 2.0 and CIS codes must be well-formed AND resolve to a real
+    category / control; fabricated functions, categories, or out-of-range
+    control numbers are rejected. Other frameworks (NIST AI RMF, OWASP LLM
+    Top 10, SP 800-53) keep the looser structural guard so valid codes survive.
+    Note: the trailing subcategory/safeguard NUMBER is not checked against the
+    official count (e.g. RS.AN-01, a retired CSF 1.1 number, still passes);
+    that needs the full subcategory enumeration and is a planned hardening.
     """
     import re as _re
     if not category:
         return False
-    # Reject bare decimal section numbers like 4.1.1, 5.2, 4.6.3
-    if _re.match(r"^\d+\.\d+(\.\d+)?$", category.strip()):
+    cat = category.strip()
+    fw  = framework.strip()
+
+    if fw.startswith("NIST CSF"):
+        m = _re.match(r"^(GV|ID|PR|DE|RS|RC)\.([A-Z]{2})-\d{1,2}$", cat)
+        return bool(m) and f"{m.group(1)}.{m.group(2)}" in VALID_NIST_CSF_CATEGORIES
+
+    if fw.startswith("CIS"):
+        m = _re.match(r"^CIS\s+(\d{1,2})(?:\.\d{1,2})?$", cat)
+        return bool(m) and 1 <= int(m.group(1)) <= 18
+
+    # Other frameworks: unchanged looser guard
+    if _re.match(r"^\d+\.\d+(\.\d+)?$", cat):
         return False
-    # Reject invalid NIST CSF prefixes (e.g. RM.XX, TM.XX)
-    prefix_match = _re.match(r"^([A-Z]{2})\.", category.strip())
-    if prefix_match:
-        prefix = prefix_match.group(1)
-        if prefix not in VALID_NIST_CSF_PREFIXES:
-            return False
+    prefix_match = _re.match(r"^([A-Z]{2})\.", cat)
+    if prefix_match and prefix_match.group(1) not in VALID_NIST_CSF_PREFIXES:
+        return False
     return True
 
 def sanitize_framework_mappings(mappings: list) -> list:
@@ -87,6 +111,6 @@ def sanitize_framework_mappings(mappings: list) -> list:
         m["framework"] = framework
         category = m.get("category", "")
         confidence = float(m.get("confidence", 0))
-        if is_valid_framework(framework) and is_valid_category(category) and confidence >= MIN_CONFIDENCE:
+        if is_valid_framework(framework) and is_valid_category(category, framework) and confidence >= MIN_CONFIDENCE:
             valid.append(m)
     return valid
