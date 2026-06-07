@@ -1,18 +1,23 @@
-# Secrets
-.env
 
 # Large / regenerable runtime data (not source)
-models/
-data/
-documents/
-gap_registers/
-
 # Python
-__pycache__/
-*.pyc
-
 # Recovery artifacts from the rescue
+# Secrets
+*.bak*
+*.pyc
+*:Zone.Identifier
+.env
+.venv/
+__pycache__/
 app.py.broken
 app.py.recovered
 assessment.py.bak
 assessment.py.bak2
+data/
+documents/
+gap_registers/
+models/
+
+# Windows mark-of-the-web metadata
+*Zone.Identifier
+*:Zone.Identifier
