@@ -60,7 +60,7 @@ def clean_text(text):
 
 
 def chunk_id(source, text):
-    return hashlib.md5(f"{source}::{text[:150]}".encode()).hexdigest()
+    return hashlib.md5(f"{source}::{text[:150]}".encode(), usedforsecurity=False).hexdigest()  # nosec B303  (non-cryptographic chunk ID)
 
 
 def split_into_sentences(text):
