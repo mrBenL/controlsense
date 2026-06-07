@@ -606,14 +606,14 @@ def render_assessment_html(aggregated: dict, doc_name: str) -> str:
       </div>
       <div class="as-summary-card">
         <div class="as-summary-num as-num-extra">{n_unintended}</div>
-        <div class="as-summary-label">Unintended Coverage</div>
+        <div class="as-summary-label">Additional (verify)</div>
       </div>
     </div>""")
 
     # ── Summary paragraph ──────────────────────────────────────────────────────
     doc_short = e(doc_name)
     if n_missed == 0 and n_partial == 0:
-        verdict = "fully addresses all selected framework categories"
+        verdict = "shows no gaps in the selected framework categories"
     elif n_missed > 0 and n_full == 0:
         verdict = f"does not fully address any of the {n_selected} selected framework categories"
     else:
@@ -626,7 +626,7 @@ def render_assessment_html(aggregated: dict, doc_name: str) -> str:
       categories across {total_ctrl} extracted control statements.
       The policy {verdict}.
       {total_gaps} total gaps were identified across all controls.
-      {f"Additionally, {n_unintended} framework areas were detected that were not in the stated scope — these may represent undocumented coverage or scope creep." if n_unintended > 0 else ""}
+      {f"The tool also suggested {n_unintended} additional framework areas outside the selected scope. These are model-generated and should be verified before relying on them." if n_unintended > 0 else ""}
     </div>""")
 
     # ── Intended coverage ──────────────────────────────────────────────────────
@@ -670,7 +670,7 @@ def render_assessment_html(aggregated: dict, doc_name: str) -> str:
           </div>
           <div class="as-gap-count">{gap_text} across {ctrl_ct} control(s)</div>
           <div></div>
-          <div><span class="as-status-badge {status_class}">{e(status)}</span></div>
+          <div><span class="as-status-badge {status_class}">{e("No Gaps in Scope" if status == "Fully Addressed" else status)}</span></div>
         </div>""")
 
     lines.append("</div></div>")
@@ -681,7 +681,7 @@ def render_assessment_html(aggregated: dict, doc_name: str) -> str:
         <div class="as-section">
           <div class="as-section-head">
             <span class="as-section-icon">◈</span>
-            <span class="as-section-title">Also Detected — Not in Selected Scope</span>
+            <span class="as-section-title">Also Detected, Outside Selected Scope (verify)</span>
             <span class="as-count">{len(unintended)}</span>
           </div>
           <div class="as-coverage-list">""")
@@ -703,7 +703,7 @@ def render_assessment_html(aggregated: dict, doc_name: str) -> str:
               </div>
               <div class="as-ctrl-count">{fw} — detected in {ctrl_ct} control(s)</div>
               <div></div>
-              <div><span class="as-status-badge as-status-extra">Unintended</span></div>
+              <div><span class="as-status-badge as-status-extra">Verify</span></div>
             </div>""")
 
         lines.append("</div></div>")
@@ -764,7 +764,7 @@ def export_gap_register(
     writer = csv.writer(tmp)
     writer.writerow([
         "Document", "Control Statement",
-        "Framework", "Category", "Function", "Confidence", "Band",
+        "Framework", "Category", "Function", "Confidence", "Band", "Tier",
         "Gap", "Remediation",
         "Risk Likelihood", "Risk Impact", "Risk Owner",
         "Mode Used",
@@ -783,7 +783,7 @@ def export_gap_register(
         mode     = ar.get("mode", "standard")
 
         if not isinstance(analysis, dict) or "error" in analysis:
-            writer.writerow([doc_name, control, "", "", "", "", "", "Parse error", "", "", "", "", mode])
+            writer.writerow([doc_name, control, "", "", "", "", "", "", "Parse error", "", "", "", "", mode])
             continue
 
         mappings = analysis.get("framework_mappings", [])
@@ -796,18 +796,33 @@ def export_gap_register(
         owner      = rac.get("risk_owner_role", "")
 
         if not mappings:
-            writer.writerow([doc_name, control, "", "", "", "", "",
-                             gaps[0] if gaps else "", remeds[0] if remeds else "",
-                             likelihood, impact, owner, mode])
+            # No surviving framework mapping. Keep the control visible so the miss
+            # is transparent to the reviewer, but never attach remediation or risk
+            # without a real gap (that was producing orphaned remediation rows).
+            has_gap = bool(gaps)
+            writer.writerow([doc_name, control,
+                             "", "No confident mapping", "", "", "", "",
+                             gaps[0] if has_gap else "",
+                             remeds[0] if (has_gap and remeds) else "",
+                             likelihood if has_gap else "",
+                             impact     if has_gap else "",
+                             owner      if has_gap else "",
+                             mode])
             continue
 
-        # One row per mapping; gap/remediation/risk only on first row per control
+        # One row per mapping; gap/remediation/risk only on first row per control.
+        # Highest-confidence mapping is the one the tool stands behind (Primary);
+        # every other mapping is flagged for analyst verification.
+        primary_idx = (
+            max(range(len(mappings)), key=lambda j: float(mappings[j].get("confidence", 0)))
+            if mappings else -1
+        )
         max_rows = max(len(gaps), 1)
         first_row = True
         for i in range(max_rows):
             gap   = gaps[i] if i < len(gaps) else ""
             remed = remeds[i] if (i < len(remeds) and i < len(gaps)) else ""
-            for m in mappings:
+            for mi, m in enumerate(mappings):
                 conf = float(m.get("confidence", 0))
                 writer.writerow([
                     doc_name,
@@ -817,6 +832,7 @@ def export_gap_register(
                     m.get("function", ""),
                     f"{conf:.2f}",
                     band(conf),
+                    "Primary" if mi == primary_idx else "Secondary (verify)",
                     gap   if first_row else "",
                     remed if first_row else "",
                     likelihood if (first_row and gaps) else "",
