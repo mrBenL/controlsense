@@ -32,8 +32,10 @@ identification for specific control types.
 - All training examples are human-reviewed before inclusion
 - Provenance metadata recorded per example (source doc, section,
   reviewer, date)
-- Eval harness run against every trained model before release —
-  accuracy below 85% blocks deployment
+- Eval harness with a 100-example held-out set scores required-mapping
+  accuracy and hallucination rate (target: >= 85% accuracy, < 5%
+  hallucination); automated release gating on this metric is being
+  formalized
 - Training data versioned alongside model weights
 
 ### 3. Model Hallucination of Framework Citations
@@ -118,7 +120,7 @@ Preferred channel: open a private report via this repository's
 **Security → Report a vulnerability** (GitHub private vulnerability
 reporting).
 
-Alternative: email support@benluthy.com 
+Alternative: email `support@benluthy.com`.
 
 Please include:
 - Description of the vulnerability

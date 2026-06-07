@@ -61,7 +61,7 @@ def check_prerequisites() -> str:
     if free_gb < 25:
         print(f"  WARNING: Only {free_gb:.1f}GB free. Need ~25GB for merge.")
         print("  Continue anyway? (y/n): ", end="")
-        if input().lower() != "y":
+        if input().lower() != "y":  # nosec B322  (input() is safe on Python 3)
             sys.exit(0)
     else:
         print(f"  ✓  Disk space: {free_gb:.1f}GB available")
@@ -158,7 +158,7 @@ def main() -> None:
     if (merged / "merge_metadata.json").exists():
         print(f"  Merged model already exists at {MERGED_DIR}/")
         print("  Skip merge? (y/n): ", end="")
-        if input().lower() == "y":
+        if input().lower() == "y":  # nosec B322  (input() is safe on Python 3)
             print("\n  Skipping to GGUF conversion step.")
             print(f"\n  Next: run scripts/convert_to_gguf.sh")
             return
