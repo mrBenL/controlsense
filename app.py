@@ -446,7 +446,7 @@ def run_assessment_scan(
         f"({n_valid} valid, {n_errors} parse errors), "
         f"{n_gaps} total gaps, "
         f"{n_missed} framework area(s) not addressed, "
-        f"{n_extra} unintended coverage area(s) detected."
+        f"{n_extra} additional area(s) detected (verify)."
         f"{parse_warn}"
     )
     yield summary, assessment_html, gr.update(interactive=True), {"results": results, "aggregated": aggregated, "doc": doc_name}
@@ -675,6 +675,15 @@ and better retrieval accuracy.
 
     # Refresh doc selector when Assessment tab is viewed
     doc_selector.focus(fn=refresh_doc_choices, outputs=[doc_selector])
+
+    # Persistent footer (renders below the tab container, shown on every tab)
+    gr.HTML(
+        '<div style="text-align:center; color:#64748b; font-size:13px; '
+        'padding:16px 0 6px; border-top:1px solid #e2e8f0; margin-top:10px;">'
+        'Created by <a href="https://benluthy.com/" target="_blank" rel="noopener" '
+        'style="color:#3b82f6; text-decoration:none; font-weight:600;">Ben Luthy</a>'
+        '</div>'
+    )
 
 
 if __name__ == "__main__":
