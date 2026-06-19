@@ -326,6 +326,11 @@ class ExpectedMapping(BaseModel):
         description="If True, model must produce this mapping to pass. "
                     "If False, it's a bonus."
     )
+    alternates: List[str] = Field(
+        default_factory=list,
+        description="Equivalent categories accepted as a hit for this "
+                    "mapping, per expert adjudication."
+    )
 
 
 class EvalExample(BaseModel):
