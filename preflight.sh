@@ -342,7 +342,7 @@ fi
 # ---------------------------------------------------------------- 8
 section "8. Eval harness wiring"
 
-EVAL_FILE=$(find . -maxdepth 3 -name 'run_evals.py' -not -path './.venv/*' 2>/dev/null | head -1)
+EVAL_FILE=$(find . -maxdepth 3 -name 'score_evals.py' -not -path './.venv/*' 2>/dev/null | head -1)
 if [ -z "$EVAL_FILE" ]; then
     warn "run_evals.py not found; eval harness location unknown"
 else

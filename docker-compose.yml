@@ -17,7 +17,7 @@ services:
     image: lacunae-controlsense:latest
     container_name: lacunae-app
     ports:
-      - "7860:7860"
+      - "127.0.0.1:7860:7860"
     volumes:
       # User data — persists between restarts, never baked into image
       - ./documents:/app/documents          # Policy documents for org mode
@@ -27,13 +27,13 @@ services:
     environment:
       - OLLAMA_HOST=http://ollama:11434
       - OLLAMA_MODEL=${OLLAMA_MODEL:-controlsense}
-      - HF_REPO=${HF_REPO:-}
-      - HF_TOKEN=${HF_TOKEN:-}
       - HOME=/app
       - HF_HUB_OFFLINE=1
       - TRANSFORMERS_OFFLINE=1
       - GRADIO_SERVER_NAME=0.0.0.0
       - GRADIO_SERVER_PORT=7860
+      - GRADIO_ANALYTICS_ENABLED=False
+      - ANONYMIZED_TELEMETRY=False
     depends_on:
       ollama:
         condition: service_started
@@ -46,8 +46,6 @@ services:
     image: ollama/ollama:latest
     container_name: lacunae-ollama
     entrypoint: ["/bin/sh", "/scripts/ollama_start.sh"]
-    ports:
-      - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama      # Ollama's model registry
       - ./models:/models               # GGUF source files
