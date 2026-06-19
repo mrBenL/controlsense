@@ -31,9 +31,17 @@ def score_single(eval_ex: EvalExample, model_out: ControlAnalysis) -> dict:
     """Score one model output against one eval example."""
     required = [m for m in eval_ex.expected_mappings if m.required]
     produced_cats = {m.category for m in model_out.framework_mappings}
-    expected_cats = {m.category for m in eval_ex.expected_mappings}
+    expected_cats = set()
+    for m in eval_ex.expected_mappings:
+        expected_cats.add(m.category)
+        expected_cats.update(getattr(m, "alternates", []) or [])
 
-    required_found = sum(1 for m in required if m.category in produced_cats)
+    def _hit(m):
+        if m.category in produced_cats:
+            return True
+        return any(a in produced_cats for a in (getattr(m, "alternates", []) or []))
+
+    required_found = sum(1 for m in required if _hit(m))
     hallucinated = [c for c in produced_cats if c not in expected_cats]
     gap_hits = sum(
         1 for kw in eval_ex.expected_gaps_keywords

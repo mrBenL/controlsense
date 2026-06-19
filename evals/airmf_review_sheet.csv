@@ -1,0 +1,86 @@
+﻿eval_id,required,current_category,proposed_airmf,basis,control_text
+eval-0001,N,GV.RM-06,REVIEW,,All privileged access must be logged and reviewed quarterly.
+eval-0002,Y,GV.OC-01,GOVERN 1.6,rule: AI inventory,The organization shall maintain an inventory of all AI systems in production.
+eval-0004,Y,MS.2.5,REVIEW,,LLM prompts submitted by users shall be logged and retained for 30 days for audit purposes.
+eval-0023,Y,GV.OC-01,GOVERN 1.6,rule: AI inventory,"The organization shall maintain an inventory of all AI systems deployed in production, updated upon any new deployment or decommission."
+eval-0024,Y,MG.2.1,MEASURE 2.1,training-prior (score 6),AI model outputs used in high-stakes decisions must be reviewed by a qualified human before action is taken.
+eval-0024,N,GV.OC-03,MEASURE 2.1,training-prior (score 6),AI model outputs used in high-stakes decisions must be reviewed by a qualified human before action is taken.
+eval-0025,Y,MP.2.1,MAP 2.2,training-prior (score 6),"Data used to train AI models must be documented, sourced from approved repositories, and reviewed for quality before use."
+eval-0025,N,MS.2.1,MAP 2.2,training-prior (score 6),"Data used to train AI models must be documented, sourced from approved repositories, and reviewed for quality before use."
+eval-0027,N,MS.2.5,MEASURE 2.1,training-prior (score 7),LLM-generated outputs shall be validated for accuracy and safety before being displayed to end users.
+eval-0033,Y,GV.SC-01,GOVERN 6.1,rule: third-party AI risk,"The organization shall conduct annual risk assessments of all third-party AI service providers, including review of their model governance and data handling practices."
+eval-0035,N,MP.3.4,MAP 2.2,training-prior (score 2),Personal data of EU residents shall not be transferred outside the European Economic Area without appropriate safeguards as defined under GDPR Article 46.
+eval-0036,Y,MP.5.1,MEASURE 2.5,training-prior (score 11),"AI bias assessments shall be conducted before deployment of any AI system used in decisions affecting individuals, including hiring, lending, or benefits determination."
+eval-0036,Y,MS.2.1,MEASURE 2.5,training-prior (score 11),"AI bias assessments shall be conducted before deployment of any AI system used in decisions affecting individuals, including hiring, lending, or benefits determination."
+eval-0036,N,MG.2.1,MEASURE 2.5,training-prior (score 11),"AI bias assessments shall be conducted before deployment of any AI system used in decisions affecting individuals, including hiring, lending, or benefits determination."
+eval-0037,Y,MS.4.1,MANAGE 4.1,rule: post-deployment monitoring,"AI system performance metrics shall be monitored continuously post-deployment, with defined thresholds triggering review and potential rollback."
+eval-0037,Y,MS.2.5,MANAGE 4.1,rule: post-deployment monitoring,"AI system performance metrics shall be monitored continuously post-deployment, with defined thresholds triggering review and potential rollback."
+eval-0037,N,MG.3.1,MANAGE 4.1,rule: post-deployment monitoring,"AI system performance metrics shall be monitored continuously post-deployment, with defined thresholds triggering review and potential rollback."
+eval-0038,Y,MG.2.1,MAP 5.2,training-prior (score 5),"All AI systems shall include a mechanism for human override of automated decisions, and override events shall be logged."
+eval-0038,N,GV.OC-03,MAP 5.2,training-prior (score 5),"All AI systems shall include a mechanism for human override of automated decisions, and override events shall be logged."
+eval-0039,Y,GV.RM-06,MAP 2.2,training-prior (score 5),"AI models shall be version-controlled, with all model updates documented including training data changes, hyperparameter modifications, and performance benchmark results."
+eval-0039,Y,MS.2.1,MAP 2.2,training-prior (score 5),"AI models shall be version-controlled, with all model updates documented including training data changes, hyperparameter modifications, and performance benchmark results."
+eval-0040,Y,GV.OC-03,MEASURE 2.5,training-prior (score 6),"The organization shall establish an AI risk classification framework categorizing AI systems as low, medium, high, or critical based on their potential impact on individuals and operations."
+eval-0040,Y,MP.5.1,MEASURE 2.5,training-prior (score 6),"The organization shall establish an AI risk classification framework categorizing AI systems as low, medium, high, or critical based on their potential impact on individuals and operations."
+eval-0041,N,MP.2.1,MEASURE 2.5,training-prior (score 4),LLM system prompts containing organizational context shall be treated as confidential and protected from unauthorized disclosure.
+eval-0042,N,MP.2.1,MAP 2.2,training-prior (score 5),RAG pipeline data sources shall be validated for integrity and authenticity before being ingested into the vector store.
+eval-0043,N,GV.OC-03,MEASURE 2.5,training-prior (score 2),LLM agents shall be restricted to the minimum set of tools and permissions required for their defined function and shall not be granted persistent storage access by default.
+eval-0044,Y,MP.3.4,MEASURE 2.5,training-prior (score 3),"The organization shall conduct an AI impact assessment for any AI system that may affect the rights, health, safety, or financial situation of individuals."
+eval-0044,Y,GV.OC-01,MEASURE 2.5,training-prior (score 3),"The organization shall conduct an AI impact assessment for any AI system that may affect the rights, health, safety, or financial situation of individuals."
+eval-0045,Y,GV.OC-05,MEASURE 2.5,training-prior (score 7),AI systems used in regulated decision-making shall provide explanations for their outputs in terms understandable to affected individuals upon request.
+eval-0045,Y,MS.2.1,MEASURE 2.5,training-prior (score 7),AI systems used in regulated decision-making shall provide explanations for their outputs in terms understandable to affected individuals upon request.
+eval-0046,Y,GV.OC-01,GOVERN 2.1,rule: roles/accountability,The organization shall establish and maintain an AI governance committee with cross-functional membership responsible for reviewing and approving AI deployments above a defined risk threshold.
+eval-0046,Y,GV.RM-01,GOVERN 2.1,rule: roles/accountability,The organization shall establish and maintain an AI governance committee with cross-functional membership responsible for reviewing and approving AI deployments above a defined risk threshold.
+eval-0047,Y,MS.2.1,MEASURE 2.5,training-prior (score 14),"AI models shall be assessed for adversarial robustness prior to production deployment, including testing against known attack patterns such as prompt injection and data poisoning."
+eval-0048,Y,GV.OC-01,GOVERN 2.1,rule: roles/accountability,"Employees must receive training on AI-specific risks including prompt injection, deepfake phishing, and responsible use of generative AI tools before being granted access to approved AI platforms."
+eval-0049,Y,GV.SC-01,MAP 5.1,training-prior (score 4),"Open-source AI models shall be reviewed for known vulnerabilities, license compliance, and provenance before integration into organizational systems."
+eval-0050,Y,MG.3.1,MEASURE 2.5,training-prior (score 10),"Incident response procedures shall include specific playbooks for AI system failures, including model errors, adversarial attacks, and unintended AI-generated content."
+eval-0053,Y,GV.OC-01,GOVERN 1.1,training-prior (score 11),The organization shall publish and maintain an AI use policy defining acceptable and prohibited uses of AI tools by employees.
+eval-0053,N,GV.RM-01,GOVERN 1.1,training-prior (score 11),The organization shall publish and maintain an AI use policy defining acceptable and prohibited uses of AI tools by employees.
+eval-0054,Y,MS.4.1,MEASURE 2.5,training-prior (score 10),"Anomaly detection shall be implemented to identify unusual patterns in AI system behavior, including unexpected changes in output distribution or response latency."
+eval-0055,Y,MG.2.1,GOVERN 1.4,training-prior (score 6),"Generative AI outputs used in external communications, marketing, or public-facing content must include human review and approval before publication."
+eval-0057,N,MG.3.1,MEASURE 2.5,training-prior (score 4),"Post-incident reviews shall be conducted within 30 days of all significant security incidents, with findings documented and remediation actions tracked to closure."
+eval-0058,Y,GV.SC-01,MEASURE 2.1,training-prior (score 6),The organization shall implement controls to prevent sensitive organizational data from being submitted to external AI services where it may be used for model training.
+eval-0059,Y,MG.4.1,MANAGE 2.4,rule: supersede/deactivate,"AI decommissioning procedures shall ensure complete removal of model weights, training data, and associated infrastructure upon end-of-life."
+eval-0060,Y,GV.SC-01,MAP 2.2,training-prior (score 6),"Supply chain security assessments for AI components shall include review of model training provenance, data lineage, and known vulnerabilities in model architectures."
+eval-0061,Y,MG.3.1,MEASURE 2.5,training-prior (score 7),"The organization shall conduct tabletop exercises simulating AI system failures at least annually, involving stakeholders from legal, communications, security, and business operations."
+eval-0062,Y,MS.2.1,MEASURE 2.5,training-prior (score 7),"AI systems shall be tested for potential generation of harmful, discriminatory, or legally non-compliant content before deployment and after significant model updates."
+eval-0062,N,MP.5.1,MEASURE 2.5,training-prior (score 7),"AI systems shall be tested for potential generation of harmful, discriminatory, or legally non-compliant content before deployment and after significant model updates."
+eval-0064,Y,GV.RM-01,GOVERN 6.1,training-prior (score 2),The organization's AI risk management practices shall be reviewed and updated at least annually or upon significant changes to the regulatory environment.
+eval-0064,N,MS.4.1,GOVERN 6.1,training-prior (score 2),The organization's AI risk management practices shall be reviewed and updated at least annually or upon significant changes to the regulatory environment.
+eval-0065,Y,MP.3.4,MEASURE 2.5,training-prior (score 9),AI systems that process sensitive personal data shall conduct a Data Protection Impact Assessment prior to deployment.
+eval-0067,Y,GV.OC-01,GOVERN 1.1,training-prior (score 7),Employees using AI tools for work purposes must report any suspected AI-related security incidents or policy violations to the information security team within 24 hours.
+eval-0068,Y,MP.5.1,MEASURE 2.5,training-prior (score 8),"The organization shall conduct threat modeling for all AI systems processing sensitive data, identifying potential adversarial threats including model extraction, inversion attacks, and membership inference."
+eval-0068,N,MS.2.1,MEASURE 2.5,training-prior (score 8),"The organization shall conduct threat modeling for all AI systems processing sensitive data, identifying potential adversarial threats including model extraction, inversion attacks, and membership inference."
+eval-0069,Y,MG.2.1,MEASURE 2.1,training-prior (score 5),"AI model outputs that will be used to automatically trigger actions — including financial transactions, access grants, or communications — must pass automated safety checks before execution."
+eval-0070,Y,MG.3.1,GOVERN 1.5,training-prior (score 4),"The organization shall establish a process for receiving and responding to external reports of AI system vulnerabilities or misuse, with initial acknowledgment within 5 business days."
+eval-0074,Y,MG.2.1,MEASURE 2.5,training-prior (score 7),AI systems shall not be used to make fully automated decisions with legal or similarly significant effects on individuals without human review.
+eval-0074,N,GV.OC-03,MEASURE 2.5,training-prior (score 7),AI systems shall not be used to make fully automated decisions with legal or similarly significant effects on individuals without human review.
+eval-0075,Y,MP.2.1,MAP 2.2,training-prior (score 6),The organization prohibits the use of personal data for AI model training without explicit consent from data subjects.
+eval-0075,N,GV.OC-01,MAP 2.2,training-prior (score 6),The organization prohibits the use of personal data for AI model training without explicit consent from data subjects.
+eval-0076,Y,GV.OC-01,GOVERN 1.1,training-prior (score 2),Generative AI tools are prohibited from processing confidential company information.
+eval-0077,Y,MS.2.1,GOVERN 6.1,training-prior (score 3),AI model bias assessments shall be conducted by the development team before each model release.
+eval-0077,Y,MP.5.1,GOVERN 6.1,training-prior (score 3),AI model bias assessments shall be conducted by the development team before each model release.
+eval-0078,Y,GV.OC-01,GOVERN 2.1,rule: roles/accountability,The organization shall appoint an AI Ethics Officer responsible for ensuring AI systems are developed and deployed in accordance with organizational values.
+eval-0080,Y,GV.OC-05,GOVERN 1.4,training-prior (score 3),All AI-generated content published externally must include a disclosure label indicating it was produced with AI assistance.
+eval-0082,Y,GV.SC-01,GOVERN 6.1,rule: third-party AI risk,"The organization shall maintain a list of approved AI vendors and tools, updated annually."
+eval-0083,Y,MS.2.1,MEASURE 2.5,training-prior (score 5),AI systems must implement content filtering to prevent generation of harmful or inappropriate content.
+eval-0088,Y,GV.OC-01,GOVERN 1.1,training-prior (score 4),Shadow AI usage is prohibited; employees must use only approved AI tools for work purposes.
+eval-0089,Y,MP.5.1,MEASURE 2.5,training-prior (score 6),"AI systems must not exhibit discriminatory behavior based on race, gender, age, religion, national origin, or other protected characteristics."
+eval-0089,Y,MS.2.1,MEASURE 2.5,training-prior (score 6),"AI systems must not exhibit discriminatory behavior based on race, gender, age, religion, national origin, or other protected characteristics."
+eval-0089,N,MG.2.1,MEASURE 2.5,training-prior (score 6),"AI systems must not exhibit discriminatory behavior based on race, gender, age, religion, national origin, or other protected characteristics."
+eval-0090,Y,GV.RM-01,GOVERN 1.1,training-prior (score 3),The organization's AI risk management program shall be aligned with the NIST AI Risk Management Framework.
+eval-0090,N,GV.OC-01,GOVERN 1.1,training-prior (score 3),The organization's AI risk management program shall be aligned with the NIST AI Risk Management Framework.
+eval-0091,Y,MS.2.1,GOVERN 6.1,training-prior (score 6),All AI models used in production must pass a security review conducted by the information security team.
+eval-0094,Y,GV.SC-01,GOVERN 6.1,rule: third-party AI risk,AI vendor contracts must include provisions requiring the vendor to notify the organization of any security incidents affecting the AI service within 48 hours.
+eval-0095,Y,GV.OC-05,MEASURE 2.5,training-prior (score 4),"AI systems must be explainable, with the ability to provide reasons for any decision made."
+eval-0095,Y,MS.2.1,MEASURE 2.5,training-prior (score 4),"AI systems must be explainable, with the ability to provide reasons for any decision made."
+eval-0096,Y,GV.OC-01,GOVERN 2.1,rule: roles/accountability,"The organization shall implement a responsible AI framework governing the design, development, and deployment of AI systems."
+eval-0096,Y,GV.RM-01,GOVERN 2.1,rule: roles/accountability,"The organization shall implement a responsible AI framework governing the design, development, and deployment of AI systems."
+eval-0097,Y,MS.2.1,GOVERN 6.1,training-prior (score 3),AI model performance shall be validated on a representative test dataset before deployment.
+eval-0097,N,MP.5.1,GOVERN 6.1,training-prior (score 3),AI model performance shall be validated on a representative test dataset before deployment.
+eval-0098,Y,GV.OC-01,GOVERN 1.5,training-prior (score 4),AI systems processing employee data must comply with applicable employment and privacy laws.
+eval-0099,Y,MS.2.1,GOVERN 6.1,rule: third-party AI risk,"AI red team assessments shall be conducted annually by an independent third party, with findings remediated within 60 days."
+eval-0100,Y,GV.OC-05,GOVERN 2.1,rule: roles/accountability,"The organization shall ensure that AI systems used in high-stakes decisions are transparent, accountable, and fair."
+eval-0100,Y,MP.5.1,GOVERN 2.1,rule: roles/accountability,"The organization shall ensure that AI systems used in high-stakes decisions are transparent, accountable, and fair."
+eval-0100,N,MG.2.1,GOVERN 2.1,rule: roles/accountability,"The organization shall ensure that AI systems used in high-stakes decisions are transparent, accountable, and fair."
