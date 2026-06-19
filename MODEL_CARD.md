@@ -107,3 +107,23 @@ This adapter was trained using [TRL](https://github.com/huggingface/trl):
   year    = {2020}
 }
 ```
+
+## Evaluation
+
+ControlSense was evaluated on 98 of 100 expert-curated control statements held out from training (2 excluded for a schema-validation edge case under review). Scoring used `evals/score_evals.py` against the production Ollama pipeline at temperature 0, with required-mapping matches counting an exact category or an expert-adjudicated equivalent.
+
+| Metric | Result | Target |
+|---|---|---|
+| Required-mapping accuracy (NIST CSF 2.0) | 53.1% | >= 85% |
+| Fabricated-framework-ID rate | 0.0% | < 5% |
+| OWASP id-name mispairings | 0 | -- |
+
+Accuracy is scoped to NIST CSF 2.0, the framework with the densest training coverage. NIST AI RMF and OWASP LLM mappings are produced and measured but reported as emerging coverage (see Limitations). The 0.0% fabricated-ID rate reflects a runtime validator (`rag/sanitize.py`) that rejects any category absent from the official framework enumerations before it reaches output; the pre-validator model-level rate measured 5.2%, almost entirely retired NIST CSF 1.1 subcategory numbers surfacing from base-model pretraining.
+
+## Limitations
+
+- Scoped accuracy. The 53.1% figure is the honest, adjudicated result on CSF 2.0; each miss was reviewed and confirmed as a genuine mapping miss rather than a key error. Two systematic patterns account for most misses: the model substitutes adjacent subcategories within a family (notably PR.DS-10 for PR.DS-02 on data-boundary controls), and on AI-heavy controls it collapses to a small set of favored AI RMF categories (notably GOVERN 2.3). Both reflect thin training coverage on those areas.
+- Emerging framework coverage. NIST AI RMF and OWASP LLM mappings are not yet held to the accuracy bar; expanded training data for these frameworks is on the roadmap.
+- Fabricated identifiers. The model can generate retired or non-existent category IDs; these are blocked at runtime by enumeration validation, but the underlying tendency remains and validation is the mitigation.
+- Citations. In standard mode (no retrieval), any citations are model-generated and not authoritative; only org-mode citations reference retrieved source text.
+- Schema edge case. A small number of outputs (2 of 100 in evaluation) produce a supplemental_references shape that fails schema validation; this is under review.

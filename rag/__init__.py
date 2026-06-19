@@ -30,8 +30,20 @@ DISTANCE_THRESHOLD = 0.5  # cosine distance ceiling (0=identical, 1=unrelated)
 
 SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".txt"}
 
-from rag.pipeline import ControlSensePipeline
-from rag.retriever import ControlSenseRetriever
-from rag.ingest import ingest_documents
+# Heavy classes are imported lazily (PEP 562) so that importing the rag
+# package for constants or sanitize does NOT drag in transformers /
+# sentence-transformers. This also removes the import-time HuggingFace
+# network touch structurally (offline env vars remain as defense in depth).
+def __getattr__(name):
+    if name == "ControlSensePipeline":
+        from rag.pipeline import ControlSensePipeline
+        return ControlSensePipeline
+    if name == "ControlSenseRetriever":
+        from rag.retriever import ControlSenseRetriever
+        return ControlSenseRetriever
+    if name == "ingest_documents":
+        from rag.ingest import ingest_documents
+        return ingest_documents
+    raise AttributeError(f"module 'rag' has no attribute {name!r}")
 
 __all__ = ["ControlSensePipeline", "ControlSenseRetriever", "ingest_documents"]

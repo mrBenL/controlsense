@@ -26,3 +26,5 @@ app.py.recovered
 *:Zone.Identifier
 *Zone.Identifier
 evals/results/
+*.bak
+eval_set.jsonl.bak.*

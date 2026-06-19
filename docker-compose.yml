@@ -54,6 +54,7 @@ services:
       - ./scripts:/scripts             # Modelfile and load scripts
     environment:
       - OLLAMA_MODELS=/root/.ollama
+      - OLLAMA_GPU_DISCOVERY_TIMEOUT=300
     deploy:
       resources:
         reservations:
