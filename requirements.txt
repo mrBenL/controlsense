@@ -4,7 +4,7 @@
 # UI
 # gradio 5.x: 4.x imported huggingface_hub.HfFolder, removed in hf_hub 1.0,
 # which chromadb and sentence-transformers now require.
-gradio==5.49.1
+gradio==6.7.0
 
 # RAG / Vector store
 # chromadb 1.5.9: embedded PersistentClient only, no FastAPI server exposed.
