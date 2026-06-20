@@ -35,7 +35,7 @@ fi
 
 echo "  Input  : $MERGED_DIR"
 echo "  Output : $OUTPUT_FILE"
-echo "  Format : Q4_K_M (~4GB)"
+echo "  Format : Q8_0 (~8GB)"
 echo ""
 
 # Get llama.cpp conversion tools
@@ -55,7 +55,7 @@ if [ -f "$LLAMA_CPP_DIR/requirements/requirements-convert_hf_to_gguf.txt" ]; the
 fi
 echo "  ✓  Dependencies ready"
 echo ""
-echo "  Converting to GGUF Q4_K_M (10-20 minutes)..."
+echo "  Converting to GGUF Q8_0 (10-20 minutes)..."
 echo ""
 
 python3 "$LLAMA_CPP_DIR/convert_hf_to_gguf.py" \

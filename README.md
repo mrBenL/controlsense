@@ -34,7 +34,7 @@ Lacunae ControlSense analyzes security control statements against recognized fra
 ### Step 1 — Clone and configure
 
 ```bash
-git clone https://github.com/lacunae/controlsense
+git clone https://github.com/mrBenL/controlsense
 cd controlsense
 cp .env.example .env
 ```
@@ -58,7 +58,7 @@ python3 scripts/prepare_model.py
 bash scripts/convert_to_gguf.sh
 ```
 
-This produces `models/lacunae-controlsense-q4.gguf` (~4GB).
+This produces `models/lacunae-controlsense-q8.gguf` (~8GB).
 
 ### Step 3 — Launch
 
@@ -119,7 +119,7 @@ docker compose up
       │     Sends inference requests via HTTP
       │
       └── lacunae-ollama (ollama/ollama)
-            Mistral-7B Q4_K_M GGUF
+            Mistral-7B Q8_0 GGUF
             GPU inference
 ```
 
@@ -176,7 +176,7 @@ ports:
 ```
 
 **Out of VRAM**
-The Q4_K_M model requires ~5GB VRAM. If you see CUDA OOM errors, close other GPU-intensive applications.
+The Q8_0 model requires ~8GB VRAM. If you see CUDA OOM errors, close other GPU-intensive applications.
 
 ---
 

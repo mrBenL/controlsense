@@ -33,9 +33,12 @@ identification for specific control types.
 - Provenance metadata recorded per example (source doc, section,
   reviewer, date)
 - Eval harness with a 100-example held-out set scores required-mapping
-  accuracy and hallucination rate (target: >= 85% accuracy, < 5%
-  hallucination); automated release gating on this metric is being
-  formalized
+  accuracy and a fabricated-ID rate validated against official framework
+  enumerations. Measured baseline: 53.1% required-mapping accuracy
+  (scoped to NIST CSF 2.0, expert-adjudicated) and a 0.0% fabricated-ID
+  rate at the product level (the runtime sanitizer rejects fabricated and
+  retired category IDs before output). See MODEL_CARD.md for full method
+  and scope
 - Training data versioned alongside model weights
 
 ### 3. Model Hallucination of Framework Citations
