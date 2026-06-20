@@ -132,6 +132,21 @@ def merge_adapter(base_model: str) -> None:
     model.save_pretrained(MERGED_DIR, safe_serialization=True, max_shard_size="500MB")
     tokenizer.save_pretrained(MERGED_DIR)
 
+    # Ensure the SentencePiece tokenizer.model is present in the merged dir.
+    # Newer transformers may not emit tokenizer.model during save_pretrained,
+    # but the llama.cpp GGUF converter needs it to take the reliable
+    # SentencePiece vocab path and avoid a tokenizer-class incompatibility.
+    if not Path(f"{MERGED_DIR}/tokenizer.model").exists():
+        try:
+            from huggingface_hub import hf_hub_download
+            import shutil
+            tok = hf_hub_download(base_model, "tokenizer.model")
+            shutil.copy(tok, f"{MERGED_DIR}/tokenizer.model")
+            print("  Added tokenizer.model for GGUF conversion")
+        except Exception as e:
+            print(f"  WARNING: could not fetch tokenizer.model: {e}")
+            print("  GGUF conversion may fail; see README troubleshooting.")
+
     # Save metadata
     meta = {
         "base_model":   base_model,
