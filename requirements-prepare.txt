@@ -5,7 +5,7 @@
 # bitsandbytes is intentionally excluded: it is a training-time quantization
 # dependency, and its presence forces peft through a triton/CUDA-compile path
 # that the merge (plain fp16) does not need and that fails without a C compiler.
-torch==2.6.0
+torch==2.12.1
 transformers==5.5.1
 peft==0.19.1
 accelerate==1.13.0
