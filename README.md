@@ -60,7 +60,14 @@ python3 -c "from huggingface_hub import snapshot_download; snapshot_download('Mr
 
 ### Step 2 — Prepare the model (one time, ~45 minutes)
 
-This runs on your host machine using the existing Python environment:
+This one-time preparation runs on your host machine. First install the
+preparation dependencies (these are separate from the lean runtime set and
+are not needed once the model is built):
+
+```bash
+pip install -r requirements-prepare.txt
+```
+
 
 ```bash
 # Merge LoRA adapter into base model (~20 min)

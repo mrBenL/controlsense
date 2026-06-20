@@ -1,0 +1,9 @@
+# One-time host-side model preparation dependencies.
+# NOT needed at runtime (the Docker container delegates inference to Ollama).
+# Required only for: scripts/prepare_model.py (merge) and scripts/convert_to_gguf.sh.
+# CPU torch is sufficient; the merge runs on CPU to avoid VRAM constraints.
+torch==2.6.0
+transformers==5.5.1
+peft==0.19.1
+accelerate==1.13.0
+bitsandbytes==0.49.2
