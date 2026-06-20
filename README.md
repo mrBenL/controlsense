@@ -25,6 +25,7 @@ Lacunae ControlSense analyzes security control statements against recognized fra
 | NVIDIA GPU | RTX 3070 or better recommended (8GB+ VRAM) |
 | NVIDIA Container Toolkit | [docs.nvidia.com/datacenter/cloud-native/container-toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) |
 | 30GB free disk | For model files |
+| 24GB system RAM | For the one-time model merge (16GB may work but is tight) |
 | HuggingFace account | Free — for model download |
 
 ---
@@ -196,6 +197,14 @@ ports:
 
 **Out of VRAM**
 The Q8_0 model requires ~8GB VRAM. If you see CUDA OOM errors, close other GPU-intensive applications.
+
+**GGUF conversion fails on tokenizer**
+
+If `convert_to_gguf.sh` errors with a tokenizer or `TokenizersBackend`
+message, the SentencePiece `tokenizer.model` is missing from the merged
+model directory. `prepare_model.py` fetches it automatically; if you are
+converting a manually-prepared model, copy `tokenizer.model` from the base
+model into `models/controlsense-merged/` before running the conversion.
 
 ---
 
