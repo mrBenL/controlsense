@@ -46,6 +46,18 @@ HF_TOKEN=hf_your_token_here
 
 Get a free token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) (read access is sufficient).
 
+### Step 1.5 — Download the model adapter
+
+```bash
+hf download MrBenL/controlsense --local-dir models/controlsense-adapter
+```
+
+This pulls the fine-tuned LoRA adapter (~84MB) into the location the merge step expects. If the `hf` command is not found, run `pip install huggingface_hub` first, or use the Python equivalent:
+
+```bash
+python3 -c "from huggingface_hub import snapshot_download; snapshot_download('MrBenL/controlsense', local_dir='models/controlsense-adapter')"
+```
+
 ### Step 2 — Prepare the model (one time, ~45 minutes)
 
 This runs on your host machine using the existing Python environment:
