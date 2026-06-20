@@ -2,8 +2,10 @@
 # NOT needed at runtime (the Docker container delegates inference to Ollama).
 # Required only for: scripts/prepare_model.py (merge) and scripts/convert_to_gguf.sh.
 # CPU torch is sufficient; the merge runs on CPU to avoid VRAM constraints.
+# bitsandbytes is intentionally excluded: it is a training-time quantization
+# dependency, and its presence forces peft through a triton/CUDA-compile path
+# that the merge (plain fp16) does not need and that fails without a C compiler.
 torch==2.6.0
 transformers==5.5.1
 peft==0.19.1
 accelerate==1.13.0
-bitsandbytes==0.49.2
