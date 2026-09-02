@@ -6,7 +6,7 @@
 # dependency, and its presence forces peft through a triton/CUDA-compile path
 # that the merge (plain fp16) does not need and that fails without a C compiler.
 torch==2.6.0
-transformers==5.5.1
+transformers==5.10.1
 peft==0.19.1
 accelerate==1.13.0
 huggingface_hub>=0.20
