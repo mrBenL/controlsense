@@ -23,4 +23,4 @@ requests==2.31.0
 huggingface_hub==1.18.0
 
 # Utilities
-json-repair==0.25.2
+json-repair==0.60.1
